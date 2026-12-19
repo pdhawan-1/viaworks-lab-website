@@ -260,3 +260,4 @@ label{align-content:start}
 .send{margin-top:auto;display:flex;align-items:center;justify-content:flex-end;gap:12px;flex-wrap:wrap}
 .send .btn{padding:12px 28px}
 .files{font-family:var(--mono);font-size:.75rem;color:var(--pad);display:flex;flex-wrap:wrap;gap:6px}
+.contact .card div{min-width:0;overflow-wrap:anywhere}

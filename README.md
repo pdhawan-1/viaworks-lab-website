@@ -26,8 +26,8 @@ Every folder has its own README explaining what goes in it.
 ## Common edits
 
 - **Add or change a product:** edit `assets/js/data/products.js`.
-- **Real founder names, bios, photos, LinkedIn:** edit `assets/js/data/founders.js`, put photos in `assets/images/team/`.
-- **Contact details:** search for `yourbrand` and `00000` across the HTML files and replace them.
+- **Founder bios, photos, LinkedIn:** edit `assets/js/data/founders.js`, put photos in `assets/images/team/`.
+- **Contact details:** phone, WhatsApp, LinkedIn and address placeholders are on `contact/index.html` (gold text) and in each page footer.
 - **Header, banner or footer:** they are copied into every page's `index.html`, so change all seven.
 
 ## Run locally
@@ -48,5 +48,5 @@ Then open http://localhost:3000. Opening the HTML files directly also works, exc
 
 ## Not done yet
 
-- The request form needs your email in `custom-design/index.html` (see `custom-design/README.md`).
-- Names, products, contacts and the address are placeholders.
+- The request form emails info.viaworkslabs@gmail.com. Send one test request after deploying and click FormSubmit's activation link (see `custom-design/README.md`).
+- Products are blank "coming soon" cards until launch. Phone, WhatsApp, LinkedIn and address are placeholders.

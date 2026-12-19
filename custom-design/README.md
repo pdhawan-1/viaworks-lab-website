@@ -8,7 +8,7 @@ Process: share your specs → we design it → fabrication by a partner → asse
 
 Requests are emailed to you through **FormSubmit** (free, no account, supports attachments).
 
-1. In `index.html`, replace `YOUR_EMAIL@example.com` in the form's `action` with your email.
+1. The form's `action` in `index.html` sends to info.viaworkslabs@gmail.com.
 2. Deploy, then send one test request. FormSubmit emails you an activation link; click it once.
 3. Optional: FormSubmit then gives you a random alias string. Use it in place of your email in `action` so the address isn't visible in the page source.
 

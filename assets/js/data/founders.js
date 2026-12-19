@@ -1,7 +1,7 @@
-// Founders (sample data: replace names, roles, bios, photos and LinkedIn URLs)
+// Founders. bio and photo are optional; photo path e.g. "/assets/images/team/pranjay-dhawan.webp".
 var founders = [
-  {name:"Arjun Mehta", role:"Hardware design", bio:"Designs the power stages and runs every board through bring-up and testing.", photo:"", linkedin:"#"},
-  {name:"Riya Kapoor", role:"Firmware", bio:"Writes the example code and tutorials that ship with each module.", photo:"", linkedin:"#"},
-  {name:"Kabir Sandhu", role:"Operations", bio:"Handles sourcing, Amazon and Robu listings, and bulk orders.", photo:"", linkedin:"#"},
-  {name:"Ananya Iyer", role:"Manufacturing", bio:"Works with fabs and assembly partners to keep quality consistent.", photo:"", linkedin:"#"}
+  {name:"Pranjay Dhawan", role:"Hardware Design", bio:"", photo:"", linkedin:"#"},
+  {name:"Maadhav Katyal", role:"Hardware Design", bio:"", photo:"", linkedin:"#"},
+  {name:"Harsimran Singh", role:"Hardware Design", bio:"", photo:"", linkedin:"#"},
+  {name:"Mrinal Sood", role:"WebDev", bio:"", photo:"", linkedin:"#"}
 ];

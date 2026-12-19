@@ -17,6 +17,10 @@ function boardSVG(p, view){
     ${body}<text x="28" y="38" font-size="10" fill="currentColor" opacity=".7">${p.id} · ${label}</text></svg>`;
 }
 
+function blankCards(n){
+  return `<article class="card blank"><div class="img"><svg viewBox="0 0 400 300" aria-hidden="true"><rect x="15" y="15" width="370" height="270" rx="14" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="8 8" opacity=".5"/><circle cx="40" cy="40" r="7" fill="var(--pad)"/><circle cx="360" cy="260" r="7" fill="var(--pad)"/></svg></div>
+    <div class="body"><span class="badge soon">Coming soon</span><h3>Planned to launch soon</h3><p>Details, pinout and buy links will appear here at launch.</p></div></article>`.repeat(n);
+}
 function cards(list){
   return list.map(p=>`
     <article class="card product" tabindex="0" data-id="${p.id}">
@@ -32,6 +36,8 @@ function cards(list){
 const grid = document.getElementById("grid");
 if (grid) {
 function render(f){
+  // No products yet: show blank "coming soon" cards and hide the filters
+  if (!products.length) { document.getElementById("filters").hidden = true; grid.innerHTML = blankCards(8); return; }
   document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));
   grid.innerHTML = cards(products.filter(p=>f==="all"||p.cat===f));
 }
@@ -67,7 +73,7 @@ if (teamGrid) teamGrid.innerHTML = founders.map((f,i)=>`
     ${photo(f)}
     <h3>${f.name}</h3>
     <div class="role">Co-founder · ${f.role}</div>
-    <p>${f.bio}</p>
+    ${f.bio ? `<p>${f.bio}</p>` : ""}
     <div class="mlinks"><a href="${f.linkedin}" aria-label="${f.name} on LinkedIn">in</a></div>
   </article>`).join("");
 if (teamStrip) teamStrip.innerHTML = founders.map(f=>`<a href="/team/">${photo(f)}<div><b>${f.name}</b><span>${f.role}</span></div></a>`).join("");
