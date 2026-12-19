@@ -42,9 +42,18 @@ document.getElementById("filters").addEventListener("click",e=>{const b=e.target
 
 }
 
-// Request form: not connected to a backend yet (see custom-design/README.md)
+// Request form: emailed via FormSubmit (action="" in custom-design/index.html)
 const reqForm = document.getElementById("reqForm");
-if (reqForm) reqForm.addEventListener("submit",e=>{e.preventDefault();document.getElementById("alertBox").textContent="The form is not connected yet. Please email us your specs for now.";});
+if (reqForm) {
+  const box = document.getElementById("alertBox");
+  document.getElementById("f-next").value = location.origin + "/custom-design/?sent=1";
+  if (new URLSearchParams(location.search).has("sent")) box.textContent = "Thanks! Your request was sent. We reply within two working days.";
+  reqForm.addEventListener("submit", e => {
+    const total = [...document.getElementById("f-files").files].reduce((n, f) => n + f.size, 0);
+    if (total > 5 * 1048576) { e.preventDefault(); box.textContent = "Files are over 5 MB in total. Please share a link instead."; return; }
+    box.textContent = "Sending…";
+  });
+}
 
 
 

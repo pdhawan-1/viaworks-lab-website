@@ -48,5 +48,5 @@ Then open http://localhost:3000. Opening the HTML files directly also works, exc
 
 ## Not done yet
 
-- The custom design request form is not connected to anything. It shows a message instead of sending. See `custom-design/README.md`.
+- The request form needs your email in `custom-design/index.html` (see `custom-design/README.md`).
 - Names, products, contacts and the address are placeholders.

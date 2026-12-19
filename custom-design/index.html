@@ -49,26 +49,31 @@
     </div>
     <div class="sec-head"><div><div class="label">02</div><h2>Request a design</h2><p class="sub">We reply within two working days</p></div></div>
     <div class="card">
-      <form id="reqForm">
+      <!-- Requests are emailed via FormSubmit (formsubmit.co). Replace the address in action="" with yours. See custom-design/README.md -->
+      <form id="reqForm" action="https://formsubmit.co/YOUR_EMAIL@example.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="New custom PCB request (website)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="f-next">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
         <div class="row3">
-          <label>Name<input id="f-name" required autocomplete="name"></label>
-          <label>Email<input id="f-email" type="email" required autocomplete="email"></label>
-          <label>Phone<input id="f-phone" type="tel" autocomplete="tel" placeholder="+91"></label>
+          <label>Name<input id="f-name" name="name" required autocomplete="name"></label>
+          <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+          <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91"></label>
         </div>
         <div class="row2">
-          <label>I am a<select id="f-who"><option>Student</option><option>Hobbyist</option><option>Startup</option><option>Company</option></select></label>
-          <label>Quantity<select id="f-qty"><option>1–10 pcs (hand-soldered)</option><option>10–20 pcs (decided per order)</option><option>20+ pcs (SMT assembly)</option></select></label>
+          <label>I am a<select id="f-who" name="i_am_a"><option>Student</option><option>Hobbyist</option><option>Startup</option><option>Company</option></select></label>
+          <label>Quantity<select id="f-qty" name="quantity"><option>1–10 pcs (hand-soldered)</option><option>10–20 pcs (decided per order)</option><option>20+ pcs (SMT assembly)</option></select></label>
         </div>
-        <label>Technical specifications<textarea id="f-desc" rows="4" placeholder="e.g. 4S BMS with balancing, 20 A continuous, 60×40 mm max"></textarea></label>
-        <label>Purpose: where will it be used?<textarea id="f-use" rows="2" placeholder="e.g. powering a 12 V e-bike light, outdoor, vibration"></textarea></label>
+        <label>Technical specifications<textarea id="f-desc" name="specifications" rows="4" placeholder="e.g. 4S BMS with balancing, 20 A continuous, 60×40 mm max"></textarea></label>
+        <label>Purpose: where will it be used?<textarea id="f-use" name="purpose" rows="2" placeholder="e.g. powering a 12 V e-bike light, outdoor, vibration"></textarea></label>
         <div class="row2">
           <label>Attach documents (optional)
-            <span class="drop"><input id="f-files" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.zip,.rar,.7z,.doc,.docx,.xls,.xlsx,.kicad_pcb,.kicad_sch,.brd,.sch,.step,.stp,.gbr,.txt">
-            <span class="drop-t">Drop files or <u>browse</u><small>Schematics, sketches, datasheets, Gerbers, PDF or ZIP · up to 25 MB</small></span></span>
+            <span class="drop"><input id="f-files" name="attachment" type="file" multiple accept=".pdf,.png,.jpg,.jpeg,.zip,.rar,.7z,.doc,.docx,.xls,.xlsx,.kicad_pcb,.kicad_sch,.brd,.sch,.step,.stp,.gbr,.txt">
+            <span class="drop-t">Drop files or <u>browse</u><small>Schematics, sketches, datasheets, Gerbers, PDF or ZIP · up to 5 MB total, larger files: share a link</small></span></span>
             <span class="files" id="fileList"></span>
           </label>
           <div class="col-send">
-            <label>Or share a link (optional)<input id="f-link" type="url" placeholder="Google Drive, GitHub, Dropbox…"></label>
+            <label>Or share a link (optional)<input id="f-link" name="link" type="url" placeholder="Google Drive, GitHub, Dropbox…"></label>
             <div class="send"><span class="todo" id="alertBox"></span><button class="btn pad" type="submit">Send request</button></div>
           </div>
         </div>
