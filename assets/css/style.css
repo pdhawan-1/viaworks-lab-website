@@ -261,14 +261,18 @@ label{align-content:start}
 .send .btn{padding:12px 28px}
 .files{font-family:var(--mono);font-size:.75rem;color:var(--pad);display:flex;flex-wrap:wrap;gap:6px}
 .contact .card div{min-width:0;overflow-wrap:anywhere}
-/* Menus sit inside the blurred header, where a nested backdrop-filter can't blur the page,
-   so they need a near-solid background to stay readable */
-.links.open,.more div{background:linear-gradient(140deg,color-mix(in srgb,var(--bg-2) 96%,#fff 4%),var(--bg-2));box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 40px rgba(0,0,0,.55)}
-@media (max-width:860px){
-  .links.open{align-items:stretch;gap:0;padding:8px 20px 14px;border-radius:0 0 16px 16px;border-top:0}
-  .links.open>a,.links.open .more summary{display:block;padding:12px 4px;border-bottom:1px solid var(--glass-edge);color:var(--silk);font-size:.9rem}
-  .links.open a[aria-current="page"]{color:var(--pad);border-bottom-color:var(--glass-edge)}
-  .links.open .more div{background:none;box-shadow:none;border:0;padding:0 0 0 14px}
-  .links.open .more div a{display:block;padding:10px 4px;color:var(--silk-dim)}
-}
+/* Frosted menus. The header's blur lives on ::before so the header isn't a backdrop root;
+   that lets the menus' own backdrop-filter blur the page behind them. */
+header{-webkit-backdrop-filter:none;backdrop-filter:none;background:none}
+header::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,var(--glass),var(--glass-2));-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%)}
+.links.open,.more div{background:linear-gradient(140deg,color-mix(in srgb,var(--bg-2) 70%,transparent),color-mix(in srgb,var(--bg-2) 58%,transparent));-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 40px rgba(0,0,0,.45)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.links.open,.more div{background:var(--bg-2)}header::before{background:var(--bg-2)}}
+.more.prod div{right:auto;left:0}
 .more div a{white-space:nowrap}
+@media (max-width:860px){
+  .links.open{align-items:stretch;gap:0;padding:8px 20px 14px;border-radius:0 0 18px 18px;border-top:0;text-align:center}
+  .links.open>a,.links.open .more summary{display:block;padding:13px 4px;border-bottom:1px solid var(--glass-edge);color:var(--silk);font-size:.92rem;text-align:center}
+  .links.open a[aria-current="page"]{color:var(--pad);border-bottom-color:var(--glass-edge)}
+  .links.open .more div{background:rgba(0,0,0,.14);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0;border-radius:12px;margin:6px 0;padding:4px 0}
+  .links.open .more div a{display:block;padding:10px 4px;color:var(--silk-dim);text-align:center}
+}
